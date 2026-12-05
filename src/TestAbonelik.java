@@ -6,7 +6,7 @@ public class TestAbonelik {
     public static void main(String[] args) {
         deneme("Geçerli abonelik", 1, "Netflix", 199.99, 25);
         deneme("Gün 0", 2, "Netflix", 199.99, 0);
-        deneme("Gün 29", 3, "Netflix", 199.99, 29);
+        deneme("Gün 29", 3, "Netflix", 198.99, 29);
         deneme("Gün 31", 4, "Netflix", 199.99, 31);
         deneme("Uç değer gün 1", 5, "Netflix", 199.99, 1);
         deneme("Uç değer gün 28", 6, "Netflix", 199.99, 28);
