@@ -7,7 +7,7 @@ public class DinamikDizi {
   private int boyut;
 
   public DinamikDizi(){
-    dizi = new Abonelik[4];
+    dizi = new Abonelik[10];
     boyut = 0;
   }
 
@@ -100,7 +100,7 @@ public class DinamikDizi {
     return i <boyut;
   }
 
-  public Abonelik bul(int id){
+  public Abonelik bul(int id){  //Verilen id' nin aranması ve bulunması.
     for(int i = 0; i < boyut; i++){
       if(dizi[i] !=null && dizi[i].getId() == id){
         return dizi[i];
@@ -109,7 +109,7 @@ public class DinamikDizi {
     return null;
   }
 
-  public double kategoriToplami(String kategori){
+  public double kategoriToplami(String kategori){  //Aboneliklerden yalnızca belirtilen kategoriye ait olanların tutarlarını toplayıp döndürmek için kullanılır.
     if (kategori == null){
       return 0.0;
     }
