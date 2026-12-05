@@ -149,7 +149,7 @@ public class DinamikDizi {
         continue;
       }
 
-      long gun = java.time.temporal.ChoronoUnit.DAYS.between(bugun, mevcut.sonrakiOdemeTarihi());  //Bugünden sonraki ödeme tarihine kalan gün sayısını hesaplar.
+      long gun = java.time.temporal.ChronoUnit.DAYS.between(bugun, mevcut.sonrakiOdemeTarihi());  //Bugünden sonraki ödeme tarihine kalan gün sayısını hesaplar.
       if (gun < enAzGun){
         enAzGun = gun;
         enYakin = mevcut;
