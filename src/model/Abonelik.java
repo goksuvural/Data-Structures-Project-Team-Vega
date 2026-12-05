@@ -1,3 +1,4 @@
+
 package model;
 
 import java.time.LocalDate;
@@ -7,16 +8,33 @@ public class Abonelik {
     private int id;
     private String ad;
     private double tutar;
-    private int odemeGunu;      
+    private int odemeGunu;
     private String kategori;
 
-
+    // Constructor: geçersiz bilgiyle nesne oluşturmayı engeller
     public Abonelik(int id, String ad, double tutar, int odemeGunu, String kategori) {
+        if (ad == null || ad.trim().isEmpty()) {
+            throw new IllegalArgumentException("Abonelik adı boş olamaz.");
+        }
+        if (!(tutar > 0)) {                       // 0, negatif ve NaN reddedilir
+            throw new IllegalArgumentException("Tutar 0'dan büyük olmalı.");
+        }
+        if (!gunGecerliMi(odemeGunu)) {
+            throw new IllegalArgumentException("Ödeme günü " + Sabitler.MIN_ODEME_GUNU
+                    + " ile " + Sabitler.MAX_ODEME_GUNU + " arasında olmalı.");
+        }
         this.id = id;
-        this.ad = ad;
+        this.ad = ad.trim();
         this.tutar = tutar;
         this.odemeGunu = odemeGunu;
-        this.kategori = kategori;
+        // kategori boş gelirse "Diğer" kabul edilir
+        this.kategori = (kategori == null || kategori.trim().isEmpty())
+                ? Sabitler.KATEGORI_DIGER : kategori.trim();
+    }
+
+    // Formlar da aynı kuralı kullanabilsin diye dışarıya açık küçük yardımcı
+    public static boolean gunGecerliMi(int gun) {
+        return gun >= Sabitler.MIN_ODEME_GUNU && gun <= Sabitler.MAX_ODEME_GUNU;
     }
 
     public int getId() { return id; }
@@ -25,7 +43,7 @@ public class Abonelik {
     public int getOdemeGunu() { return odemeGunu; }
     public String getKategori() { return kategori; }
 
-    //yaklaşan ödemeler kısmında kullanılır.
+    // Yaklaşan ödemeler kısmında kullanılır.
     public LocalDate sonrakiOdemeTarihi() {
         LocalDate bugun = LocalDate.now();
         LocalDate aday = bugun.withDayOfMonth(odemeGunu);
@@ -39,12 +57,12 @@ public class Abonelik {
     public String toString() {
         return ad + " - " + tutar + " TL - " + sonrakiOdemeTarihi();
     }
-        public long kalanGun(LocalDate bugun) {
+
+    public long kalanGun(LocalDate bugun) {
         LocalDate hedef = sonrakiOdemeTarihi();
         if (bugun == null || hedef == null) {
             return Long.MAX_VALUE;
         }
         return ChronoUnit.DAYS.between(bugun, hedef);
-    
     }
 }

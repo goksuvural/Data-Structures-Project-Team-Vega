@@ -101,4 +101,56 @@ public class MinHeap {
 
     public int boyut() { return boyut; }
     public boolean bosMu() { return boyut == 0; }
+    // ---- Yaklaşan Ödemeler sayfası için ek metotlar ----
+
+    // Heap'in birebir kopyasını döndürür. Asıl heap bozulmaz.
+    public MinHeap kopyala() {
+        MinHeap k = new MinHeap(dizi.length);
+        for (int i = 0; i < boyut; i++) {
+            k.dizi[i] = dizi[i];          // aynı sınıfın içinde olduğumuz için private alana erişebiliriz
+        }
+        k.boyut = boyut;
+        return k;
+    }
+
+    // Tüm abonelikleri en yakın tarihten en uzağa sıralı verir. Asıl heap boşalmaz.
+    public Abonelik[] siraliListe() {
+        MinHeap k = kopyala();             // kopyayı boşaltıyoruz, asıl heap'e dokunmuyoruz
+        Abonelik[] sonuc = new Abonelik[boyut];
+        int i = 0;
+        while (!k.bosMu()) {
+            sonuc[i++] = k.enKucuguCikar();
+        }
+        return sonuc;
+    }
+
+    // En yakın k ödemeyi verir. k, eleman sayısından büyükse hepsini verir.
+    public Abonelik[] enYakinK(int k) {
+        if (k < 0) {
+            k = 0;
+        }
+        if (k > boyut) {
+            k = boyut;
+        }
+        MinHeap kopya = kopyala();
+        Abonelik[] sonuc = new Abonelik[k];
+        for (int i = 0; i < k; i++) {
+            sonuc[i] = kopya.enKucuguCikar();
+        }
+        return sonuc;
+    }
+
+    // Bir abonelik dizisinden yeni heap kurar. Sayfa her açıldığında bununla başlayacağız.
+    public static MinHeap listedenKur(Abonelik[] kaynak) {
+        if (kaynak == null) {
+            return new MinHeap(1);
+        }
+        MinHeap h = new MinHeap(Math.max(kaynak.length, 1));
+        for (int i = 0; i < kaynak.length; i++) {
+            if (kaynak[i] != null) {       // listedeki boş hücreleri atla
+                h.ekle(kaynak[i]);
+            }
+        }
+        return h;
+    }
 }
