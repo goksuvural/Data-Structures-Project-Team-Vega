@@ -1,6 +1,7 @@
 package model;
 
 import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
 
 public class Abonelik {
     private int id;
@@ -8,6 +9,7 @@ public class Abonelik {
     private double tutar;
     private int odemeGunu;      
     private String kategori;
+
 
     public Abonelik(int id, String ad, double tutar, int odemeGunu, String kategori) {
         this.id = id;
@@ -36,5 +38,13 @@ public class Abonelik {
     @Override
     public String toString() {
         return ad + " - " + tutar + " TL - " + sonrakiOdemeTarihi();
+    }
+        public long kalanGun(LocalDate bugun) {
+        LocalDate hedef = sonrakiOdemeTarihi();
+        if (bugun == null || hedef == null) {
+            return Long.MAX_VALUE;
+        }
+        return ChronoUnit.DAYS.between(bugun, hedef);
+    
     }
 }

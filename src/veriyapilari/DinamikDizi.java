@@ -1,6 +1,6 @@
 package veriyapilari;  //Sınıfın paketini belirtir.
 import model.Abonelik;  //Önceden oluşturulan Abonelik sınıfını kullanmayı sağlar.
-
+import java.time.LocalDate;//tarih bilgilerini tutmak için kullandık. sıradaki ödeme metodunda kullandık
 public class DinamikDizi {
   
   private Abonelik[] dizi;  //Abonelik nesnelerini saklayacak bir dizi oluşturur.
@@ -19,7 +19,7 @@ public class DinamikDizi {
 
   private void kapasiteArttir(){  //Dizi dolduğunda yeniDizi adında mevcut uzunluğun 2 katı yeni bir dizi açılır.
     Abonelik[] yeniDizi = new Abonelik[dizi.length * 2];
-    for (int i = 0; i < boyut; i++) {
+    for (int i = 0; extracted(i); i++) {
       yeniDizi[i] = dizi[i];
     }
     dizi= yeniDizi;
@@ -37,8 +37,8 @@ public class DinamikDizi {
   }
 
   public boolean sil(int id){  //Verilen id Aboneliğini bulur ve siler.
-    for(int i = 0; i< boyut; i++){
-      if(dizi[i] ! = null && dizi[i].getId() == id){
+    for(int i = 0; extracted(i); i++){
+      if(dizi[i] != null && dizi[i].getId() == id){
         for (int j = i; j< boyut-1; j++){
           dizi[j] = dizi[j+1];
         }
@@ -74,7 +74,7 @@ public class DinamikDizi {
   }
 
   public int kapasite(){  //Dizinin kapasitesini döndürür.
-    return dizi.lenght;
+    return dizi.length;
   }
 
   public boolean bosMu(){  //Dizinin boş olup olmadığını kontrol eder.
@@ -82,7 +82,7 @@ public class DinamikDizi {
   }
 
   public void temizle(){
-    for (int i = 0; 1<boyut; i++){
+    for (int i = 0; extracted(i); i++){
       dizi[i] = null;
     }
     boyut = 0;
@@ -90,15 +90,19 @@ public class DinamikDizi {
   
   public Abonelik[] listele(){  //İç dizinin dolu olan boyut kadar elemanı sonuç adlı yeni bir Abonelik dizisine kopyalar ve dışarıya verir.
     Abonelik[] sonuc = new Abonelik[boyut];
-    for (int i = 0; i<boyut; i++){
+     for (int i = 0; i < boyut; i++){
       sonuc[i] = dizi[i];
     }
     return sonuc;
   }
 
+  private boolean extracted(int i) {
+    return i <boyut;
+  }
+
   public double aylikToplam(){  //0'dan boyuta kadarki elemanları gezer, null olmayan Abonelik nesnesinin getTutar() değerini toplam değişkenine ekleyerek toplam aylık abonelik giderini döndürür.
     double toplam = 0.0;
-    for (int i = 0; i<boyut; i++){
+   for (int i = 0; i<boyut; i++){
       if(dizi[i] !=null){
         toplam += dizi[i].getTutar();
       }
@@ -117,7 +121,7 @@ public class DinamikDizi {
     Abonelik enYakin = dizi[0];
     long enAzGun = enYakin.kalanGun(bugun);
     
-    for(int=i; i<boyut; i++){
+    for(int i = 1; i < boyut; i++){
       long gun = dizi[i].kalanGun(bugun);
       if (gun < enAzGun){
         enAzGun = gun;

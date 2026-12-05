@@ -2,7 +2,7 @@ package veriyapilari;
 
 import model.Abonelik;
 
-public class GoksuMh {
+public class MinHeap {
     private Abonelik[] dizi;
     private int boyut;
 

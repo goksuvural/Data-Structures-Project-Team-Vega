@@ -2,16 +2,16 @@ package veriyapilari;
 
 import model.Odeme;
 
-public class HashTablosu {
+public class HasTablosu {
   private class Dugum {
     Odeme veri;
     Dugum sonraki;
     Dugum(Odeme veri) { this.veri = veri; }
   }
   private Dugum[] tablo;
-  private int boyu;
+  private int boyut;
 
-  public HashTablosu(int kapasite) {
+  public HasTablosu(int kapasite) {
     tablo = new Dugum[kapasite];
     boyut = 0;
   }
