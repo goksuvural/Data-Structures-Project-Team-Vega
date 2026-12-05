@@ -100,6 +100,28 @@ public class DinamikDizi {
     return i <boyut;
   }
 
+  public Abonelik bul(int id){
+    for(int i = 0; i < boyut; i++){
+      if(dizi[i] !=null && dizi[i].getId() == id){
+        return dizi[i];
+      }
+    }
+    return null;
+  }
+
+  public double kategoriToplami(String kategori){
+    if (kategori == null){
+      return 0.0;
+    }
+    double toplam = 0.0;
+    for(int i = 0; i < boyut; i++){
+      if(dizi[i] !=null && kategori.equals(dizi[i].getKategori())){
+        toplam += dizi[i].getTutar();
+      }
+    }
+    return toplam;
+  }
+
   public double aylikToplam(){  //0'dan boyuta kadarki elemanları gezer, null olmayan Abonelik nesnesinin getTutar() değerini toplam değişkenine ekleyerek toplam aylık abonelik giderini döndürür.
     double toplam = 0.0;
    for (int i = 0; i<boyut; i++){
