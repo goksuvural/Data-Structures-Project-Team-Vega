@@ -137,19 +137,27 @@ public class DinamikDizi {
   }
 
   public Abonelik siradakiOdeme(LocalDate bugun){  //Tarih bilgilerini tutmak ve tarih işlemlerini yapmak için kullanılır (Ay, gün, yıl tutar, saat tutmaz.).
-    if (boyut == 0){
+    if (boyut == 0 || bugun == null){
       return null;
     }
-    Abonelik enYakin = dizi[0];
-    long enAzGun = enYakin.kalanGun(bugun);
+    Abonelik enYakin = null;
+    long enAzGun = Long.MAX_VALUE;
     
-    for(int i = 1; i < boyut; i++){
-      long gun = dizi[i].kalanGun(bugun);
+    for(int i = 0; i < boyut; i++){
+      Abonelik mevcut = dizi[i];  //Eleman veya sonraki ödeme tarihi null ise atlar.
+      if (mevcut == null || mevcut.sonrakiOdemeTarihi() == null){  //Eleman veya sonraki ödeme tarihi null ise atlar.
+        continue;
+      }
+
+      long gun = java.time.temporal.ChoronoUnit.DAYS.between(bugun, mevcut.sonrakiOdemeTarihi());  //Bugünden sonraki ödeme tarihine kalan gün sayısını hesaplar.
       if (gun < enAzGun){
         enAzGun = gun;
-        enYakin = dizi[i];
+        enYakin = mevcut;
       }
     }
     return enYakin;
+  }
+  public Abonelik siradakiOdeme(){  //Parametre verilmeden çağrıldığında bugünün tarihine göre en yakın ödemeyi döndürür.
+    return siradakiOdeme(LocalDate.now());
   }
 }
