@@ -115,7 +115,7 @@ public class DinamikDizi {
     }
     double toplam = 0.0;
     for(int i = 0; i < boyut; i++){
-      if(dizi[i] !=null && kategori.equals(dizi[i].getKategori())){
+      if(dizi[i] !=null && kategori.equalsIgnoreCase(dizi[i].getKategori())){
         toplam += dizi[i].getTutar();
       }
     }
@@ -150,7 +150,7 @@ public class DinamikDizi {
       }
 
       long gun = java.time.temporal.ChronoUnit.DAYS.between(bugun, mevcut.sonrakiOdemeTarihi());  //Bugünden sonraki ödeme tarihine kalan gün sayısını hesaplar.
-      if (gun < enAzGun){
+      if (gun >= 0 && gun < enAzGun){
         enAzGun = gun;
         enYakin = mevcut;
       }
