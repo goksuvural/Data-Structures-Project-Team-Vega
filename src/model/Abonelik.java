@@ -16,20 +16,23 @@ public class Abonelik {
         if (ad == null || ad.trim().isEmpty()) {
             throw new IllegalArgumentException("Abonelik adı boş olamaz.");
         }
-        if (!(tutar > 0)) {                       // 0, negatif ve NaN reddedilir
-            throw new IllegalArgumentException("Tutar 0'dan büyük olmalı.");
+        if (Double.isNaN(tutar) || Double.isInfinite(tutar) || tutar <= 0) {
+            throw new IllegalArgumentException("Tutar 0'dan büyük olmalıdır.");
         }
         if (!gunGecerliMi(odemeGunu)) {
-            throw new IllegalArgumentException("Ödeme günü " + Sabitler.MIN_ODEME_GUNU
-                    + " ile " + Sabitler.MAX_ODEME_GUNU + " arasında olmalı.");
+            throw new IllegalArgumentException(
+                    "Ödeme günü " + Sabitler.MIN_ODEME_GUNU + " ile " + Sabitler.MAX_ODEME_GUNU + " arasında olmalıdır."
+            );
         }
+
         this.id = id;
         this.ad = ad.trim();
         this.tutar = tutar;
         this.odemeGunu = odemeGunu;
-        // kategori boş gelirse "Diğer" kabul edilir
+        // Kategori boş gelirse Sabitler.KATEGORI_DIGER ("Diğer") kabul edilir
         this.kategori = (kategori == null || kategori.trim().isEmpty())
-                ? Sabitler.KATEGORI_DIGER : kategori.trim();
+                ? Sabitler.KATEGORI_DIGER
+                : kategori.trim();
     }
 
     // Formlar da aynı kuralı kullanabilsin diye dışarıya açık küçük yardımcı
@@ -46,9 +49,12 @@ public class Abonelik {
     // Yaklaşan ödemeler kısmında kullanılır.
     public LocalDate sonrakiOdemeTarihi() {
         LocalDate bugun = LocalDate.now();
-        LocalDate aday = bugun.withDayOfMonth(odemeGunu);
+        int hedefGun = Math.min(this.odemeGunu, bugun.lengthOfMonth());
+        LocalDate aday = bugun.withDayOfMonth(hedefGun);
         if (aday.isBefore(bugun)) {
-            aday = aday.plusMonths(1);
+            LocalDate sonrakiAy = bugun.plusMonths(1);
+            int sonrakiAyGun = Math.min(this.odemeGunu, sonrakiAy.lengthOfMonth());
+            aday = sonrakiAy.withDayOfMonth(sonrakiAyGun);
         }
         return aday;
     }
